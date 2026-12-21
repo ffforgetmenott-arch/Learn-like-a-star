@@ -788,6 +788,15 @@ body.ekmode main:has(.ek-game2){padding-top:8px;padding-bottom:8px}
 .ek-unithd{display:flex;gap:14px;align-items:center;background:#fff;border-radius:18px;padding:10px;margin:0 0 14px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
 .ek-unithd img{width:150px;border-radius:12px}
 .ek-unithd b{display:block;font-size:22px}.ek-unithd span{color:#667;font-size:15px}
+.ek-lessons.ek-rows{display:flex!important;flex-direction:column;gap:8px!important;grid-template-columns:none!important;max-width:760px}
+.ek-ltile.ek-row{display:grid!important;grid-template-columns:104px 1fr auto;column-gap:16px;align-items:center;padding:8px 14px 8px 8px!important;text-align:left;min-height:0!important}
+.ek-ltile.ek-row .pic{width:104px!important;height:76px!important;border-radius:12px;overflow:hidden;margin:0!important;aspect-ratio:auto!important}
+.ek-ltile.ek-row .pic img{width:100%!important;height:100%!important;object-fit:cover!important}
+.ek-ltile.ek-row .t{display:flex;flex-direction:column;padding:0!important}
+.ek-ltile.ek-row .t .n{color:#8a8578;font-size:14px}
+.ek-ltile.ek-row .t b{font-size:21px;line-height:1.2;margin:1px 0 2px}
+.ek-ltile.ek-row .t .m{color:#8a8578;font-size:14px}
+.ek-ltile.ek-row .arr{color:#c0573e;font-size:22px}
 </style>
 <script>
 /* ===== Выбор языка и Английский для детей ===== */
@@ -976,10 +985,10 @@ function renderEK(){
   $app.innerHTML = `<div class="ek-wrap"><h1 class="ek-h1">English for kids</h1><p class="ek-note">Английский для детей 5–8 лет: смотрим, слушаем, играем.</p>
 ${S.unit ? (U => `<button class="ek-btn" id="ekUnits" style="margin:6px 0 10px">← Назад</button>
     <div class="ek-unithd"><img src="${EKI[U.img]}" alt=""><div><b>Unit ${U.u}. ${U.t}</b><span>Раздел ${U.u}. ${U.ru}</span></div></div>
-    <div class="ek-lessons">${U.les.map(n => EK.find(L => L.n === n)).filter(Boolean).map(L => `<button class="ek-ltile" data-n="${L.n}"><div class="pic">${ekPic(L.cover)}</div><div class="t"><b>Lesson ${L.dn}. ${L.title}</b><span>Урок ${L.dn}. ${L.ru} · ${L.words.length} слов</span></div></button>`).join("")}</div>`)(EKUNITS.find(x => x.u === S.unit)) :
-    `<h2 class="ek-h2">Units</h2><div class="ek-lessons">${EKUNITS.map(U => `<button class="ek-ltile ek-unit" data-u="${U.u}"><div class="pic">${ekPic({img:U.img, photo:true})}</div><div class="t"><b>Unit ${U.u}. ${U.t}</b><span>Раздел ${U.u}. ${U.ru} · уроки ${EK.find(L => L.n === U.les[0]).dn}–${EK.find(L => L.n === U.les[U.les.length-1]).dn}</span></div></button>`).join("")}</div>`}
+    <div class="ek-lessons ek-rows">${U.les.map(n => EK.find(L => L.n === n)).filter(Boolean).map(L => `<button class="ek-ltile ek-row" data-n="${L.n}"><div class="pic">${ekPic(L.cover)}</div><div class="t"><span class="n">Урок ${L.dn}</span><b>${L.title}</b><span class="m">${L.ru} · ${L.words.length} слов</span></div><span class="arr">→</span></button>`).join("")}</div>`)(EKUNITS.find(x => x.u === S.unit)) :
+    `<h2 class="ek-h2">Units</h2><div class="ek-lessons ek-rows">${EKUNITS.map(U => `<button class="ek-ltile ek-row ek-unit" data-u="${U.u}"><div class="pic">${ekPic({img:U.img, photo:true})}</div><div class="t"><span class="n">Раздел ${U.u}</span><b>${U.t}</b><span class="m">${U.ru} · уроки ${EK.find(L => L.n === U.les[0]).dn}–${EK.find(L => L.n === U.les[U.les.length-1]).dn}</span></div><span class="arr">→</span></button>`).join("")}</div>`}
     ${S.unit ? "" : `<h2 class="ek-h2">Additional lessons</h2>
-    <div class="ek-lessons">${EK.filter(L => !L.grp).map(L => `<button class="ek-ltile" data-n="${L.n}"><div class="pic">${ekPic(L.cover)}</div><div class="t"><b>Lesson ${L.dn}. ${L.title}</b><span>Урок ${L.dn}. ${L.ru} · ${L.words.length} слов</span></div></button>`).join("")}</div>
+    <div class="ek-lessons ek-rows">${EK.filter(L => !L.grp).map(L => `<button class="ek-ltile ek-row" data-n="${L.n}"><div class="pic">${ekPic(L.cover)}</div><div class="t"><span class="n">Урок ${L.dn}</span><b>${L.title}</b><span class="m">${L.ru} · ${L.words.length} слов</span></div><span class="arr">→</span></button>`).join("")}</div>
         <div id="hhxSec">${hhxListHtml()}</div>`}</div>`;
   $app.querySelectorAll("[data-n]").forEach(b => b.onclick = () => ekGo({les:+b.dataset.n}));
   $app.querySelectorAll("details.hhh-book").forEach(d => d.addEventListener("toggle", () => { HXOPEN[d.dataset.xb] = d.open; }));
